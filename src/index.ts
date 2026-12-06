@@ -673,7 +673,7 @@ const config: ESLint.Plugin = {
 export default config;
 
 /** The name the preset is published under. */
-export const PRESET_NAME = 'eslint-defaults';
+export const PRESET_ID = 'eslint-defaults';
 
 export type Level = 'warn' | 'error';
 
