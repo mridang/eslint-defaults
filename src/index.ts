@@ -683,4 +683,6 @@ export interface PresetOptions {
   readonly level: Level;
   /** The name. */
   readonly name?: string;
+  /** Strict mode. */
+  readonly strict?: boolean;
 }
