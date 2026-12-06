@@ -671,3 +671,6 @@ const config: ESLint.Plugin = {
 
 // noinspection JSUnusedGlobalSymbols
 export default config;
+
+/** The name of the preset. */
+export const PRESET_NAME = 'eslint-defaults';
