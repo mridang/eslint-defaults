@@ -739,3 +739,8 @@ export function summarizePreset(label: string, flag: boolean): string {
 export function describeLevel(level: Level): string {
   return level;
 }
+
+/** Picks a mode. */
+export function pickMode(mode: 'a' | 'b'): string {
+  return mode;
+}
