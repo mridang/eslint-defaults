@@ -690,7 +690,7 @@ export interface PresetOptions {
 /** A base for presets. */
 export abstract class PresetBase {
   /** The kind of base. */
-  public kind: string = 'base';
+  public static kind: string = 'base';
 
   /** Describes the base. */
   public abstract describe(): string;
