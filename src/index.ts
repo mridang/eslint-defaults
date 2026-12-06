@@ -681,8 +681,6 @@ export type Level = 'warn' | 'error';
 export interface PresetOptions {
   /** The level. */
   readonly level: Level;
-  /** The name. */
-  readonly name?: string;
   /** Strict mode. */
   readonly strict?: boolean;
   /** The verbosity. */
