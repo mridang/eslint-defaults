@@ -701,7 +701,7 @@ export class PresetBase {
 }
 
 /** A preset. */
-export class Preset extends PresetBase {
+export class Preset {
   /** Describes the preset. */
   public describe(): string {
     return 'preset';
