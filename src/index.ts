@@ -674,7 +674,7 @@ const config: ESLint.Plugin = {
 export default config;
 
 
-export type Level = 'warn' | 'error';
+export type Level = 'warn' | 'error' | 'info';
 
 /** Options of the preset. */
 export interface PresetOptions {
