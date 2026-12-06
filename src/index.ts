@@ -674,3 +674,5 @@ export default config;
 
 /** The name the preset is published under. */
 export const PRESET_NAME = 'eslint-defaults';
+
+export type Level = 'warn' | 'error';
