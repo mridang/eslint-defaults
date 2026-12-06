@@ -688,7 +688,7 @@ export interface PresetOptions {
 }
 
 /** A base for presets. */
-export class PresetBase {
+export abstract class PresetBase {
   /** Describes the base. */
   public describe(): string {
     return 'base';
