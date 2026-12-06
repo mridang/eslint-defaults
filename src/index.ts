@@ -680,7 +680,7 @@ export type Level = 'warn' | 'error';
 /** Options of the preset. */
 export interface PresetOptions {
   /** The level. */
-  readonly level: Level;
+  readonly level: Level | 'off';
   /** Strict mode. */
   readonly strict: boolean;
   /** The verbosity. */
