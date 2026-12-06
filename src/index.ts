@@ -732,6 +732,6 @@ export function wrap<T extends string | number, V, U = undefined>(value: T): T {
 }
 
 /** Describes a prefix. */
-export function describePreset(prefix: string, width?: number): string {
+export function describePreset(prefix: string): string {
   return String(prefix);
 }
