@@ -686,3 +686,16 @@ export interface PresetOptions {
   /** The verbosity. */
   readonly verbose?: boolean;
 }
+
+/** A base for presets. */
+export class PresetBase {
+  /** Describes the base. */
+  public describe(): string {
+    return 'base';
+  }
+
+  /** Labels the base. */
+  protected label(): string {
+    return 'base';
+  }
+}
