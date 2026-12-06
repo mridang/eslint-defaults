@@ -741,6 +741,6 @@ export function describeLevel(level: Level): string {
 }
 
 /** Picks a mode. */
-export function pickMode(mode: 'a' | 'b'): string {
+export function pickMode(mode: 'a'): string {
   return mode;
 }
