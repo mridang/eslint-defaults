@@ -701,7 +701,7 @@ export class PresetBase {
 }
 
 /** A preset. */
-export class Preset implements Describable {
+export class Preset {
   /** Describes the preset. */
   public describe(): string {
     return 'preset';
