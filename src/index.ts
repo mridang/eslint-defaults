@@ -693,7 +693,7 @@ export abstract class PresetBase {
   public abstract describe(): string;
 
   /** Labels the base. */
-  protected label(): string {
+  private label(): string {
     return 'base';
   }
 }
