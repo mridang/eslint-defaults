@@ -676,3 +676,11 @@ export default config;
 export const PRESET_NAME = 'eslint-defaults';
 
 export type Level = 'warn' | 'error';
+
+/** Options of the preset. */
+export interface PresetOptions {
+  /** The level. */
+  readonly level: Level;
+  /** The name. */
+  readonly name?: string;
+}
