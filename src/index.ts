@@ -734,3 +734,8 @@ export function wrap<T extends string | number, V, U = undefined>(value: T): T {
 export function summarizePreset(label: string, flag: boolean): string {
   return String(label);
 }
+
+/** Describes a level. */
+export function describeLevel(level: Level): string {
+  return level;
+}
