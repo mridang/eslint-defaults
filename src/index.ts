@@ -707,3 +707,9 @@ export class Preset {
     return 'preset';
   }
 }
+
+/** Something that describes itself. */
+export interface Describable {
+  /** Describes it. */
+  describe(): string;
+}
