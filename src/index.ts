@@ -725,3 +725,8 @@ export enum Severity {
   Warn = 1,
   Error = 5,
 }
+
+/** Returns the value it is given. */
+export function wrap<T>(value: T): T {
+  return value;
+}
