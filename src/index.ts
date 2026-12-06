@@ -699,3 +699,11 @@ export class PresetBase {
     return 'base';
   }
 }
+
+/** A preset. */
+export class Preset {
+  /** Describes the preset. */
+  public describe(): string {
+    return 'preset';
+  }
+}
