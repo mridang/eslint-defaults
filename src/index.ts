@@ -659,6 +659,7 @@ const recommended: Linter.Config[] = [
 /* eslint-enable @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access -- end of the untyped plugin values */
 
 const config: ESLint.Plugin = {
+  processors: {},
   meta: {
     name: stringField(packageJson, 'name'),
     version: stringField(packageJson, 'version'),
