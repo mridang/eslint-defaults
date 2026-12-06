@@ -682,7 +682,7 @@ export interface PresetOptions {
   /** The level. */
   readonly level: Level;
   /** Strict mode. */
-  readonly strict?: boolean;
+  readonly strict: boolean;
   /** The verbosity. */
   readonly verbose?: boolean;
 }
