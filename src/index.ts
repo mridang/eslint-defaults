@@ -727,6 +727,6 @@ export enum Severity {
 }
 
 /** Returns the value it is given. */
-export function wrap<T, U = undefined>(value: T): T {
+export function wrap<T extends string | number, U = undefined>(value: T): T {
   return value;
 }
