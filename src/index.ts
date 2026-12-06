@@ -684,5 +684,5 @@ export interface PresetOptions {
   /** Strict mode. */
   readonly strict?: boolean;
   /** The verbosity. */
-  readonly verbose: boolean;
+  readonly verbose?: boolean;
 }
