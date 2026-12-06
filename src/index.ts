@@ -701,7 +701,7 @@ export abstract class PresetBase {
 /** A preset. */
 export class Preset {
   /** Describes the preset. */
-  public describe(): string {
+  protected describe(): string {
     return 'preset';
   }
 }
