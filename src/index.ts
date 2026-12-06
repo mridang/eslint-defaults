@@ -723,5 +723,5 @@ export interface Describable {
 /** A severity. */
 export enum Severity {
   Warn = 1,
-  Error = 2,
+  Error = 5,
 }
