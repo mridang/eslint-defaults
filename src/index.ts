@@ -719,3 +719,9 @@ export interface Describable {
   /** Describes it. */
   describe(): string;
 }
+
+/** A severity. */
+export enum Severity {
+  Warn = 1,
+  Error = 2,
+}
