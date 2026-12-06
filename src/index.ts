@@ -730,3 +730,8 @@ export enum Severity {
 export function wrap<T extends string | number, V, U = undefined>(value: T): T {
   return value;
 }
+
+/** Describes a prefix. */
+export function describePreset(prefix: string): string {
+  return String(prefix);
+}
