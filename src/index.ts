@@ -696,6 +696,11 @@ export abstract class PresetBase {
   private label(): string {
     return 'base';
   }
+
+  /** Tags the base. */
+  private tag(): string {
+    return 'base';
+  }
 }
 
 /** A preset. */
