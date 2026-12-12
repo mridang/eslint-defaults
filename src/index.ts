@@ -665,7 +665,7 @@ const config: ESLint.Plugin = {
   },
   rules: {},
   configs: {
-    recommended,
+    standard: recommended,
   },
 };
 
