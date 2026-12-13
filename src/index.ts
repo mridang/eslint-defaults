@@ -53,6 +53,7 @@ import {
   typescriptRuleSettings,
   typescriptTypedRules,
   unicornExclusions,
+  tslopRuleSettings,
   unicornRuleSettings,
 } from './hardened.js';
 import {
@@ -200,6 +201,7 @@ const tsRules: Linter.RulesRecord = {
   'no-undef': 'off',
   ...hardened.untyped,
   ...hardened.typed,
+  ...tslopRuleSettings,
   ...functionalRuleSettings,
   ...functionalTypedRuleSettings,
   ...jsdocTypeRules.ts,
@@ -211,6 +213,7 @@ const tsRules: Linter.RulesRecord = {
 const jsRules: Linter.RulesRecord = {
   ...reactRuleBase,
   ...hardened.untyped,
+  ...tslopRuleSettings,
   ...functionalRuleSettings,
   ...jsdocTypeRules.js,
   ...prettierRules,
@@ -476,6 +479,15 @@ const recommended: Linter.Config[] = [
     rules: { 'sonarjs/function-name': 'off' },
   },
   {
+    // A React DOM prop such as className is fixed by the DOM API, and a component
+    // destructures it under that name, so JSX and TSX files may use the class
+    // prefix. The new prefix is still checked everywhere.
+    files: filesGlobs(['tsx', 'jsx']),
+    rules: {
+      'unicorn/no-keyword-prefix': ['error', { disallowedPrefixes: ['new'] }],
+    },
+  },
+  {
     // React components are PascalCase, and tests name fixtures and components freely.
     // Only code files: a list that ends in a code glob keeps the rule away from
     // the data files that live in the same directories.
@@ -537,12 +549,15 @@ const recommended: Linter.Config[] = [
   },
   {
     // Tests use local servers, plain http URLs and synchronous fixtures freely.
+    // A javascript: URL in a test is hostile input that the code must refuse;
+    // the string is only read, never run, so no-script-url has nothing to guard.
     files: TEST_FILES,
     rules: {
       'sonarjs/no-hardcoded-ip': 'off',
       'sonarjs/no-clear-text-protocols': 'off',
       'unicorn/prefer-https': 'off',
       'n/no-sync': 'off',
+      'no-script-url': 'off',
     },
   },
   {

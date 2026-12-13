@@ -504,6 +504,29 @@ export const unicornRuleSettings: Linter.RulesRecord = {
 };
 
 /**
+ * Options for the tslop rules that are on. The rule set is built from the
+ * exclusions above; these are applied after it.
+ */
+export const tslopRuleSettings: Linter.RulesRecord = {
+  // A test replaces a module only when the code under test imports it
+  // directly and it can load only inside its runtime (a Next request, the
+  // Next font loader, the Cloudflare Worker adapter, the nuqs Next adapter), so
+  // no parameter can take a stand-in. Every other module is still reported.
+  'tslop/no-module-mocking': [
+    'error',
+    {
+      allow: [
+        'next/headers',
+        'next/font/google',
+        'next/font/local',
+        '@opennextjs/cloudflare',
+        'nuqs/adapters/next/app',
+      ],
+    },
+  ],
+};
+
+/**
  * typescript-eslint rules switched on in addition to its `recommended` set,
  * decided one by one against 34 repositories (mridang/eslint-defaults#139).
  * Rules without options run with their defaults. A rule listed with options

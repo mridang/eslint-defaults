@@ -6,6 +6,7 @@ import {
   isGlobalReference,
   report,
   resolveVariable,
+  ruleOptions,
 } from './shared/rule.js';
 import type { TSESTree } from '@typescript-eslint/types';
 import type { Rule } from 'eslint';
@@ -24,9 +25,30 @@ import type { Rule } from 'eslint';
  *
  * How to fix: pass the dependency in (a parameter, a constructor argument or a
  * small interface) and give the test a real, faithful implementation of it.
+ *
+ * Option `allow`: module specifiers that may be mocked. Use it only for
+ * platform or framework modules that cannot be loaded outside their runtime
+ * (for example `next/headers`, which needs a Next request), where no parameter
+ * can be passed in. Every other module is still reported.
  */
 
 const MOCK_METHODS = new Set(['doMock', 'mock', 'unstable_mockModule']);
+
+interface Options {
+  readonly allow: readonly string[];
+}
+
+const isAllowedModule = (
+  allow: readonly string[],
+  call: TSESTree.CallExpression,
+): boolean => {
+  const specifier = call.arguments.at(0);
+  return (
+    specifier?.type === AST_NODE_TYPES.Literal &&
+    typeof specifier.value === 'string' &&
+    allow.includes(specifier.value)
+  );
+};
 
 const importedName = (node: TSESTree.Node): string | null => {
   if (node.type !== AST_NODE_TYPES.ImportSpecifier) {
@@ -87,13 +109,26 @@ export default defineRule({
       description:
         'Disallow Vitest and Jest module mocking; tests must replace dependencies through real interfaces.',
     },
-    schema: [],
+    schema: [
+      {
+        type: 'object',
+        properties: {
+          allow: {
+            type: 'array',
+            items: { type: 'string' },
+            uniqueItems: true,
+          },
+        },
+        additionalProperties: false,
+      },
+    ],
     messages: {
       moduleMock:
         'Replace module mocking with dependency injection through a real interface, service layer, or faithful test implementation.',
     },
   },
   create(context) {
+    const allow = ruleOptions<Options>(context).allow ?? [];
     /* eslint-disable sonarjs/function-name -- ESLint visitor keys are the AST node type names, fixed by the ESLint API */
     return {
       CallExpression(node: TSESTree.CallExpression) {
@@ -105,7 +140,8 @@ export default defineRule({
         if (
           method !== null &&
           MOCK_METHODS.has(method) &&
-          isFrameworkObject(context, callee.object)
+          isFrameworkObject(context, callee.object) &&
+          !isAllowedModule(allow, node)
         ) {
           report(context, node, 'moduleMock');
         }

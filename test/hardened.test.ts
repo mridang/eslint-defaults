@@ -181,6 +181,67 @@ describe('hardened rules that must agree', () => {
   });
 });
 
+describe('file-scoped rule settings', () => {
+  const reportedIn = async (
+    filePath: string,
+    text: string,
+    ruleId: string,
+  ): Promise<boolean> => {
+    const eslint = new ESLint({
+      cwd: process.cwd(),
+      overrideConfig: [
+        UNTYPED_PARSER,
+        { ...UNTYPED_PARSER, files: ['**/*.tsx'] },
+      ],
+    });
+    const [result] = await eslint.lintText(text, { filePath });
+    expect(result.messages.filter((m) => m.fatal)).toEqual([]);
+    return result.messages.some((message) => message.ruleId === ruleId);
+  };
+
+  it.each([
+    [
+      'a React prop name in a TSX file',
+      'src/components/card.tsx',
+      'export function Card({ className }: { className: string }) {\n  return <div className={className} />;\n}\n',
+      false,
+    ],
+    [
+      'the new prefix in a TSX file',
+      'src/components/card.tsx',
+      'export const newRecipe = 1;\n',
+      true,
+    ],
+    [
+      'the class prefix outside JSX',
+      'src/example/rules.ts',
+      "export const className = 'a';\n",
+      true,
+    ],
+  ])('no-keyword-prefix: %s', async (_name, filePath, text, expected) => {
+    expect(await reportedIn(filePath, text, 'unicorn/no-keyword-prefix')).toBe(
+      expected,
+    );
+  });
+
+  it.each([
+    [
+      'a javascript URL in a test',
+      'test/example.test.ts',
+      "export const hostile = 'javascript:alert(1)';\n",
+      false,
+    ],
+    [
+      'a javascript URL in source',
+      'src/example/rules.ts',
+      "export const hostile = 'javascript:alert(1)';\n",
+      true,
+    ],
+  ])('no-script-url: %s', async (_name, filePath, text, expected) => {
+    expect(await reportedIn(filePath, text, 'no-script-url')).toBe(expected);
+  });
+});
+
 const tsPluginRules = typescriptPlugin.rules as Record<
   string,
   { meta?: { deprecated?: unknown } }
