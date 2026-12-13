@@ -35,4 +35,26 @@ describe('tslop/no-module-mocking', () => {
   ])('accepts %s', (_name, code) => {
     expect(lint(code)).toEqual([]);
   });
+
+  it('accepts a mock of a module on the allow list', () => {
+    expect(
+      lintWith(
+        'no-module-mocking',
+        'jest.mock("next/headers");',
+        [{ allow: ['next/headers'] }],
+        'file.ts',
+      ),
+    ).toEqual([]);
+  });
+
+  it('still reports a mock of a module that is not on the allow list', () => {
+    expect(
+      lintWith(
+        'no-module-mocking',
+        'jest.mock("./a");',
+        [{ allow: ['next/headers'] }],
+        'file.ts',
+      ),
+    ).toEqual(['moduleMock']);
+  });
 });
